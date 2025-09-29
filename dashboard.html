@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Dashboard</title>
+<style>
+body { font-family: Arial; padding:20px; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+</style>
+</head>
+<body>
+<h1>Key Listesi</h1>
+<table>
+<thead><tr><th>Key</th></tr></thead>
+<tbody id="keyList"></tbody>
+</table>
+
+<script>
+let keys = JSON.parse(localStorage.getItem("keys") || "[]");
+const tbody = document.getElementById("keyList");
+keys.forEach(k=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${k}</td>`;
+    tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Girişi</title>
+<style>
+body { font-family: Arial; text-align:center; margin-top:100px; }
+input { margin:5px; padding:5px; }
+button { padding:5px 10px; cursor:pointer; }
+</style>
+</head>
+<body>
+<h1>Admin Panel Girişi</h1>
+<input type="text" id="username" placeholder="Kullanıcı adı"><br>
+<input type="password" id="password" placeholder="Şifre"><br>
+<button onclick="login()">Giriş Yap</button>
+
+<script>
+function login(){
+    const user = document.getElementById('username').value;
+    const pass = document.getElementById('password').value;
+    if(user === "yigitxplus" && pass === "galaxysoftware"){
+        localStorage.setItem("adminLoggedIn", "true");
+        window.location.href = "admin.html";
+    } else {
+        alert("Kullanıcı adı veya şifre yanlış!");
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<style>
+body { font-family: Arial; padding:20px; }
+input { padding:5px; margin:5px; }
+button { padding:5px 10px; cursor:pointer; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+</style>
+</head>
+<body>
+<h1>Admin Panel</h1>
+<button onclick="logout()">Çıkış Yap</button>
+<h3>Yeni Key Ekle</h3>
+<input type="text" id="newKey" placeholder="Yeni key">
+<button onclick="addKey()">Ekle</button>
+
+<h3>Key Listesi</h3>
+<table id="keyTable">
+<thead><tr><th>Key</th><th>Durum</th><th>İşlem</th></tr></thead>
+<tbody></tbody>
+</table>
+
+<script>
+// admin giriş kontrol
+if(localStorage.getItem("adminLoggedIn") !== "true"){
+    window.location.href = "index.html";
+}
+
+// keyleri localStorage'dan al veya boş dizi
+let keys = JSON.parse(localStorage.getItem("keys") || "[]");
+
+function renderKeys(){
+    const tbody = document.querySelector("#keyTable tbody");
+    tbody.innerHTML = "";
+    keys.forEach((k, i)=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${k}</td>
+                        <td>Geçerli</td>
+                        <td><button onclick="deleteKey(${i})">Sil</button></td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function addKey(){
+    const keyInput = document.getElementById("newKey");
+    const key = keyInput.value.trim();
+    if(key === "") return alert("Key boş olamaz!");
+    if(keys.includes(key)) return alert("Bu key zaten var!");
+    keys.push(key);
+    localStorage.setItem("keys", JSON.stringify(keys));
+    keyInput.value = "";
+    renderKeys();
+}
+
+function deleteKey(i){
+    if(!confirm("Bu key silinsin mi?")) return;
+    keys.splice(i,1);
+    localStorage.setItem("keys", JSON.stringify(keys));
+    renderKeys();
+}
+
+function logout(){
+    localStorage.removeItem("adminLoggedIn");
+    window.location.href = "index.html";
+}
+
+// başlangıçta tabloyu render et
+renderKeys();
+<
